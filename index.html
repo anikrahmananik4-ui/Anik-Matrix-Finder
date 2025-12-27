@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anik-Matrix | OSINT Facial Tracker</title>
+    <style>
+        body { background: #000; color: #00ff41; font-family: 'Courier New', monospace; text-align: center; padding: 50px; }
+        .scanner-container { border: 2px solid #00ff41; padding: 20px; border-radius: 20px; display: inline-block; background: rgba(0, 255, 65, 0.05); box-shadow: 0 0 20px #00ff4144; }
+        #preview { width: 250px; height: 250px; border: 1px solid #00ff41; object-fit: cover; margin-top: 15px; display: none; }
+        .btn { background: #00ff41; color: black; border: none; padding: 15px 25px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+        .results { margin-top: 30px; display: none; }
+        .scanning-text { animation: blink 1s infinite; color: yellow; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="scanner-container">
+    <h1>ANIK-MATRIX OSINT TOOL</h1>
+    <p>Target Identification & Social Media Tracker</p>
+    
+    <input type="file" id="imageInput" accept="image/*" onchange="previewImage()">
+    <br>
+    <img id="preview" src="" alt="Target">
+    
+    <div id="status" class="scanning-text" style="display: none;"><br>SCANNING GLOBAL DATABASE...</div>
+
+    <div class="results" id="results">
+        <h3>MATCHES FOUND IN:</h3>
+        <button class="btn" onclick="searchGoogle()">Google Images</button>
+        <button class="btn" onclick="searchYandex()" style="background: #ffcc00;">Yandex Face Search</button>
+    </div>
+</div>
+
+<script>
+    let currentImageFile;
+
+    function previewImage() {
+        const file = document.getElementById('imageInput').files[0];
+        if (file) {
+            currentImageFile = file;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('preview');
+                img.src = e.target.result;
+                img.style.display = 'block';
+                startFakeScan();
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function startFakeScan() {
+        document.getElementById('status').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('status').innerText = "VULNERABILITIES DETECTED. READY TO SEARCH.";
+            document.getElementById('results').style.display = 'block';
+        }, 3000);
+    }
+
+    // এটি রিয়েল গুগল রিভার্স ইমেজ সার্চ ওপেন করবে
+    function searchGoogle() {
+        window.open('https://www.google.com/searchbyimage?image_url=', '_blank');
+        alert("Tip: Upload the same photo to Google Images now for the match.");
+    }
+
+    // ইয়ানডেক্স ফেস রিকগনিশনে অনেক ভালো কাজ করে
+    function searchYandex() {
+        window.open('https://yandex.com/images/search?rpt=imageview', '_blank');
+        alert("Upload the photo on Yandex for precise social media tracking.");
+    }
+</script>
+
+</body>
+</html>
